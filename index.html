@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workout Timer & Fitness Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header>
+    <div class="container">
+      <div class="logo">AJI_TESHAH</div>
+      <nav>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#exercises">Exercises</a></li>
+          <li><a href="#timer">Timer</a></li>
+          <li><a href="#history">History</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><button id="theme-toggle" class="theme-toggle">🌙</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <h1>Push Harder, Get Stronger </h1>
+      <p>Your personal workout dashboard — focus, train, and track your time efficiently.</p>
+      <button class="btn-primary" onclick="scrollToSection('exercises')">Start Workout</button>
+    </div>
+    <div id="clock"></div>
+  </section>
+
+  <!-- ===== EXERCISES ===== -->
+  <section id="exercises" class="exercises section">
+    <div class="container">
+      <h2>Choose Your Muscle Group</h2>
+      <div class="muscle-grid">
+        <div class="muscle-card" onclick="showExercises('chest')">
+          <img src="https://cdn-icons-png.flaticon.com/512/14228/14228745.png" alt="Chest">
+          <h3>Chest</h3>
+        </div>
+        <div class="muscle-card" onclick="showExercises('back')">
+          <img src="https://cdn-icons-png.flaticon.com/512/14228/14228764.png" alt="Back">
+          <h3>Back</h3>
+        </div>
+        <div class="muscle-card" onclick="showExercises('legs')">
+          <img src="https://cdn-icons-png.flaticon.com/512/14228/14228739.png" alt="Legs">
+          <h3>Legs</h3>
+        </div>
+        <div class="muscle-card" onclick="showExercises('arms')">
+          <img src="https://cdn-icons-png.flaticon.com/512/14228/14228758.png" alt="Arms">
+          <h3>Arms</h3>
+        </div>
+        <div class="muscle-card" onclick="showExercises('shoulders')">
+          <img src="https://cdn-icons-png.flaticon.com/512/14228/14228735.png" alt="Shoulders">
+          <h3>Shoulders</h3>
+        </div>
+        <div class="muscle-card" onclick="showExercises('core')">
+          <img src="https://cdn-icons-png.flaticon.com/512/14228/14228762.png" alt="Core">
+          <h3>Core</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dynamic Exercise Cards -->
+  <section id="exercise-list" class="exercises section" style="display:none;">
+    <div class="container">
+      <h2 id="exercise-title">Exercises</h2>
+      <div class="muscle-grid" id="exercise-grid"></div>
+    </div>
+  </section>
+
+  <!-- ===== TIMER ===== -->
+  <section id="timer" class="timer section">
+    <div class="container">
+      <h2>Workout Timer ⏱️</h2>
+      <div id="workout-timer">00:00</div>
+      <div class="progress-container">
+        <div id="progress-bar" class="progress-bar"></div>
+      </div>
+      <div class="timer-controls">
+        <button onclick="startTimer()">Start</button>
+        <button onclick="pauseTimer()">Pause</button>
+        <button onclick="resetTimer()">Reset</button>
+        <button onclick="startRestTimer()">Rest (30s)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WORKOUT HISTORY ===== -->
+  <section id="history" class="history section">
+    <div class="container">
+      <h2>Workout History 📊</h2>
+      <div id="history-list"></div>
+      <button class="btn-primary" onclick="clearHistory()">Clear History</button>
+    </div>
+  </section>
+  <section id="contact" class="contact section">
+    <div class="container">
+      <h2>Get in Touch</h2>
+      <form id="contact-form">
+        <input type="text" id="name" placeholder="Your Name" required>
+        <input type="email" id="email" placeholder="Your Email" required>
+        <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+        <button type="submit" class="submit-btn">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <p>© 2025 FitChrono | Built with 💪 Passion</p>
+    <a href="#">Facebook</a> |
+    <a href="#">Instagram</a> |
+    <a href="#">YouTube</a>
+  </footer>
+
+  <script src="script.js"></script>
+  
+  <!-- Audio for timer notifications -->
+  <audio id="timer-sound" preload="auto">
+    <source src="https://www.soundjay.com/misc/sounds/bell-ringing-05.wav" type="audio/wav">
+    Your browser does not support the audio element.
+  </audio>
+</body>
+</html>
